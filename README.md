@@ -32,8 +32,20 @@ and file-hash information to help identify changes.
 
 ## Contents
 
-The playbook is being built out. Its guides, patterns, kit, and workflows will
-be documented here as they become available.
+| Section | What it holds |
+|---|---|
+| [Practices](practices/README.md) | Project-level rules, each with why, variations, and how to adopt and check it |
+| [Architecture patterns](patterns/README.md) | Language-neutral structure patterns and [composition patterns](patterns/composition/) for multi-stack and multi-repository systems |
+| [Stack profiles](profiles/README.md) | Python, Rust, Swift, C++, Flutter, and TypeScript: scaffolder, tooling, and versions |
+| [Kit](kit/README.md) | Files to copy into a project: agent instructions, hooks, `just` recipes, work files, decision records, CI |
+| [Agent skills](skills/README.md) | Set up, audit, and update a project; propose a practice back to the playbook |
+| [Prompts](prompts/README.md) | The same workflows as copy-paste prompts, for any agent |
+
+New to the playbook? Start with
+[adopting the playbook](practices/adopting-the-playbook.md).
+
+Changes are listed in the [changelog](CHANGELOG.md). Contributors and agents
+working on the playbook itself should read [AGENTS.md](AGENTS.md).
 
 ## License
 
