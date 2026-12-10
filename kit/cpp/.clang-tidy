@@ -1,0 +1,28 @@
+# clang-tidy settings (Project Playbook kit). Reads build/dev/compile_commands.json
+# produced by the "dev" CMake preset. Start strict on a new project; disable a
+# check here with a comment saying why rather than with NOLINT everywhere.
+# -portability-avoid-pragma-once: every mainstream compiler supports it.
+Checks: >
+  -*,
+  bugprone-*,
+  -bugprone-easily-swappable-parameters,
+  clang-analyzer-*,
+  concurrency-*,
+  cppcoreguidelines-*,
+  -cppcoreguidelines-avoid-magic-numbers,
+  -cppcoreguidelines-pro-bounds-pointer-arithmetic,
+  misc-*,
+  -misc-include-cleaner,
+  -misc-non-private-member-variables-in-classes,
+  modernize-*,
+  -modernize-use-trailing-return-type,
+  performance-*,
+  portability-*,
+  -portability-avoid-pragma-once,
+  readability-*,
+  -readability-identifier-length,
+  -readability-magic-numbers
+WarningsAsErrors: "*"
+# Only report problems in headers under these project directories.
+HeaderFilterRegex: "(src|include|tests)/"
+FormatStyle: file

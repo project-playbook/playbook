@@ -1,0 +1,6 @@
+# rustfmt settings (Project Playbook kit). Stable options only, so the
+# pinned stable toolchain in rust-toolchain.toml can apply them.
+style_edition = "2024"
+newline_style = "Unix"
+use_field_init_shorthand = true
+use_try_shorthand = true

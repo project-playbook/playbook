@@ -1,0 +1,44 @@
+# Project commands. Run `just` to list them. Recipes stay thin: the logic
+# lives in tools/ so it runs without just and can be tested.
+set shell := ["bash", "-euo", "pipefail", "-c"]
+set positional-arguments := true
+
+# List the commands.
+default:
+    @just --list
+
+# Install the git hooks and make merges into the integration branch --no-ff.
+setup:
+    @command -v lefthook >/dev/null || { echo "Install lefthook first: https://lefthook.dev"; exit 1; }
+    lefthook install
+    @branch=$(bash -c '. tools/hooks/config.sh 2>/dev/null; echo "${INTEGRATION_BRANCH-next}"'); \
+      if [ -n "$branch" ]; then \
+        git config "branch.$branch.mergeoptions" --no-ff; \
+        echo "Merges into $branch always create a merge commit (hooks never see fast-forwards)."; \
+      fi
+    @echo "Ready. Run the checks with: just check"
+
+# Run the local checks. Run them before saying work is done.
+check:
+    bash tools/check.sh
+
+# Format the code with the formatters in tools/fmt.d/.
+fmt:
+    bash tools/fmt.sh
+
+# Work files: new <name> [0|1] | status [--check] | done <name>.
+work *args:
+    bash tools/work.sh "$@"
+
+# Decision records: new "<title>" | supersede <NNNN> "<title>" | index.
+adr *args:
+    bash tools/adr.sh "$@"
+
+# Playbook kit files: status | add <layer>... | update [--to vX.Y.Z] | stale.
+kit *args:
+    bash tools/kit.sh "$@"
+
+# Multi-repo workspaces only: status | pinned | <branch>.
+ws *args:
+    @if [ ! -f tools/ws.sh ]; then echo "No tools/ws.sh: this project is not a multi-repo workspace (see docs/workspace.md in the playbook kit)."; exit 1; fi
+    bash tools/ws.sh "$@"

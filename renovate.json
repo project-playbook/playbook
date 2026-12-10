@@ -1,0 +1,48 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Keeps the playbook's pinned versions current: GitHub Actions, .nvmrc, and every version annotated with a '# renovate:' comment in kit/, profiles/, tools/ and workflows. Convention: profiles/README.md#version-pins.",
+  "extends": [
+    "config:recommended"
+  ],
+  "labels": [
+    "dependencies"
+  ],
+  "timezone": "UTC",
+  "schedule": [
+    "before 6am on monday"
+  ],
+  "github-actions": {
+    "enabled": true
+  },
+  "nvm": {
+    "enabled": true
+  },
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "A '# renovate: datasource=<ds> depName=<name>' comment pins the first x.y.z version on the next line.",
+      "managerFilePatterns": [
+        "/^kit/.+/",
+        "/^profiles/.+\\.md$/",
+        "/^tools/.+\\.sh$/",
+        "/^\\.github/workflows/.+\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "#\\s*renovate:\\s*datasource=(?<datasource>\\S+)\\s+depName=(?<depName>\\S+)(?:\\s+versioning=(?<versioning>\\S+))?\\s*\\n[^\\n]*?(?<currentValue>\\d+\\.\\d+\\.\\d+)"
+      ],
+      "extractVersionTemplate": "^v?(?<version>\\d+\\.\\d+\\.\\d+)$"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "One weekly pull request for all minor and patch updates.",
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "pin",
+        "digest"
+      ],
+      "groupName": "minor and patch updates"
+    }
+  ]
+}
