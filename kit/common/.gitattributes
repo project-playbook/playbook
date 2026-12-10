@@ -1,0 +1,24 @@
+# Normalise line endings in the repository; check text out as LF so scripts
+# run on every platform (Windows included, through Git Bash).
+* text=auto eol=lf
+
+*.sh text eol=lf
+justfile text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.md text eol=lf
+
+# Windows-only scripts need CRLF.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Binary files: no line-ending conversion, no text diffs.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.gz binary

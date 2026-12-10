@@ -1,0 +1,33 @@
+# Thin CI: the same `just check` that runs locally, on Linux.
+# Local checks come first; CI confirms them for pull requests and releases.
+# TODO(kit): add stack setup steps (language toolchains) before `just check`.
+name: ci
+
+on:
+  pull_request:
+    branches: [develop]
+    paths-ignore:
+      - "**/*.md"
+      - "docs/**"
+      - "LICENSE"
+  push:
+    tags: ["v*"]
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: just
+      # shellcheck is preinstalled on GitHub's Ubuntu runners.
+      - run: just check

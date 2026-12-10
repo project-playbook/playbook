@@ -1,0 +1,25 @@
+# Git hooks. Install with `just setup` (runs `lefthook install`).
+# The logic lives in tools/hooks/guard.sh so it can run and be tested without
+# lefthook. Settings: tools/hooks/config.sh.
+pre-commit:
+  commands:
+    guard:
+      run: bash tools/hooks/guard.sh pre-commit
+    secrets:
+      run: bash tools/hooks/guard.sh secrets
+
+commit-msg:
+  commands:
+    format:
+      run: bash tools/hooks/guard.sh commit-msg {1}
+
+pre-merge-commit:
+  commands:
+    guard:
+      run: bash tools/hooks/guard.sh pre-merge-commit
+
+pre-push:
+  commands:
+    check:
+      run: bash tools/hooks/guard.sh pre-push
+      use_stdin: true
