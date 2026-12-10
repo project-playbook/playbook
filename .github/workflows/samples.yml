@@ -1,0 +1,92 @@
+# Kit freshness: generate a sample project per stack with the official
+# scaffolder plus the kit, then run the kit's check (tools/sample.sh).
+#
+# - Pull requests that touch kit/, profiles/ or tools/sample.sh: Linux only.
+# - Weekly schedule and manual runs: Linux and macOS. The weekly run catches
+#   scaffolder or toolchain changes that no pull request triggered.
+#
+# The repository is public, so Actions minutes are free; macOS still runs only
+# weekly to keep the queue short. GitHub disables scheduled workflows after 60
+# days without repository activity; Renovate pull requests keep it active.
+name: samples
+
+on:
+  pull_request:
+    paths:
+      - "kit/**"
+      - "profiles/**"
+      - "tools/sample.sh"
+      - ".github/workflows/samples.yml"
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # renovate: datasource=flutter-version depName=flutter
+  FLUTTER_VERSION: "3.50.2"
+  # renovate: datasource=pypi depName=clang-format
+  CLANG_FORMAT_VERSION: "23.1.5"
+  # renovate: datasource=pypi depName=clang-tidy
+  CLANG_TIDY_VERSION: "23.1.6"
+
+jobs:
+  sample:
+    name: ${{ matrix.stack }} (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        stack: [python, rust, swift, cpp, flutter, typescript]
+        os: ${{ fromJSON(github.event_name == 'pull_request' && '["ubuntu-latest"]' || '["ubuntu-latest", "macos-latest"]') }}
+    steps:
+      - uses: actions/checkout@v7
+
+      # Toolchains. Rust (rustup), Swift, CMake, Ninja and pipx are
+      # preinstalled on GitHub-hosted Linux and macOS runners; rustup installs
+      # the toolchain pinned in the kit's rust-toolchain.toml on first use.
+      - if: matrix.stack == 'python'
+        uses: astral-sh/setup-uv@v10.4.2
+      - if: matrix.stack == 'cpp'
+        run: |
+          pipx install "clang-format==${CLANG_FORMAT_VERSION}"
+          pipx install "clang-tidy==${CLANG_TIDY_VERSION}"
+      - if: matrix.stack == 'flutter'
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+      - if: matrix.stack == 'typescript'
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: kit/typescript/.nvmrc
+
+      - name: Toolchain versions
+        shell: bash
+        run: |
+          case "${{ matrix.stack }}" in
+            python) uv --version ;;
+            rust) cargo --version; rustup --version ;;
+            swift) swift --version ;;
+            cpp) cmake --version; ninja --version; clang-format --version ;;
+            flutter) flutter --version ;;
+            typescript) node --version; npm --version ;;
+          esac
+
+      # The sample commits nothing, but some scaffolders call git.
+      - run: |
+          git config --global user.name "sample"
+          git config --global user.email "sample@example.invalid"
+          git config --global init.defaultBranch main
+
+      - name: Generate and check the sample
+        shell: bash
+        run: bash tools/sample.sh "${{ matrix.stack }}" "$RUNNER_TEMP/sample"
