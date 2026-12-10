@@ -9,6 +9,8 @@ Kit changes include a **Migration** note when adopting projects must act.
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-10
+
 ### Added
 
 - Practices for agent instructions, project memory, branching with a `next`
@@ -24,3 +26,6 @@ Kit changes include a **Migration** note when adopting projects must act.
   scripts; stack overlays; a multi-repo overlay.
 - The `playbook` and `promote-practice` agent skills and matching prompts.
 - Sample-project checks per stack and Renovate configuration.
+
+[Unreleased]: https://github.com/project-playbook/playbook/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/project-playbook/playbook/releases/tag/v0.1.0
