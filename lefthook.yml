@@ -1,0 +1,19 @@
+# The playbook dogfoods the kit's hook script; settings are in
+# tools/hooks/config.sh (feature branches, pull requests to main).
+pre-commit:
+  commands:
+    guard:
+      run: bash kit/common/tools/hooks/guard.sh pre-commit
+    secrets:
+      run: bash kit/common/tools/hooks/guard.sh secrets
+
+commit-msg:
+  commands:
+    conventional:
+      run: bash kit/common/tools/hooks/guard.sh commit-msg {1}
+
+pre-push:
+  commands:
+    check:
+      run: bash kit/common/tools/hooks/guard.sh pre-push
+      use_stdin: true
