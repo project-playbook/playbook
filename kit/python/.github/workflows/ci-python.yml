@@ -1,0 +1,39 @@
+# Thin Linux CI for the Python part of the project (Project Playbook kit).
+# Local hooks and `just check` are the main gate; this re-runs the same check
+# on pull requests into develop and on release tags.
+name: ci-python
+
+on:
+  pull_request:
+    branches: [develop]
+    # TODO(kit): prefix these paths with PYTHON_DIR if Python lives in a
+    # subdirectory, then delete this marker.
+    paths:
+      - "**/*.py"
+      - "**/pyproject.toml"
+      - "**/uv.lock"
+      - "ruff.toml"
+      - "tools/check.d/50-python.sh"
+      - ".github/workflows/ci-python.yml"
+  push:
+    tags: ["v*"]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      # setup-uv publishes exact tags only; Renovate keeps this current.
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+      - uses: extractions/setup-just@v4
+      - run: just check

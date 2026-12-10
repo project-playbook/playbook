@@ -1,0 +1,44 @@
+# Thin Linux CI for the TypeScript part of the project (Project Playbook kit).
+# Local hooks and `just check` are the main gate; this re-runs the same check
+# on pull requests into develop and on release tags.
+name: ci-typescript
+
+on:
+  pull_request:
+    branches: [develop]
+    # TODO(kit): prefix these paths with TS_DIR if the package lives in a
+    # subdirectory, and switch to pnpm (pnpm/action-setup) if you use it.
+    # Then delete this marker.
+    paths:
+      - "**/*.ts"
+      - "**/*.tsx"
+      - "**/*.js"
+      - "**/*.mjs"
+      - "**/*.cjs"
+      - "**/*.json"
+      - ".nvmrc"
+      - "tools/check.d/50-typescript.sh"
+      - ".github/workflows/ci-typescript.yml"
+  push:
+    tags: ["v*"]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - uses: extractions/setup-just@v4
+      - run: just check

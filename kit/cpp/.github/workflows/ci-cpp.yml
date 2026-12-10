@@ -1,0 +1,56 @@
+# Thin Linux CI for the C++ part of the project (Project Playbook kit).
+# Local hooks and `just check` are the main gate; this re-runs the same check
+# on pull requests into develop and on release tags.
+name: ci-cpp
+
+on:
+  pull_request:
+    branches: [develop]
+    # TODO(kit): prefix these paths with CPP_DIR if C++ lives in a
+    # subdirectory, then delete this marker.
+    paths:
+      - "**/*.c"
+      - "**/*.cc"
+      - "**/*.cpp"
+      - "**/*.cxx"
+      - "**/*.h"
+      - "**/*.hh"
+      - "**/*.hpp"
+      - "**/*.hxx"
+      - "**/CMakeLists.txt"
+      - "**/*.cmake"
+      - "CMakePresets.json"
+      - ".clang-format"
+      - ".clang-tidy"
+      - "tools/check.d/50-cpp.sh"
+      - ".github/workflows/ci-cpp.yml"
+  push:
+    tags: ["v*"]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # clang-format output changes between major versions; pin it.
+  # renovate: datasource=pypi depName=clang-format
+  CLANG_FORMAT_VERSION: "23.1.5"
+  # renovate: datasource=pypi depName=clang-tidy
+  CLANG_TIDY_VERSION: "23.1.6"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      # CMake, Ninja, GCC and pipx are preinstalled on ubuntu-latest.
+      # The PyPI wheels ship official LLVM binaries at an exact version.
+      - run: |
+          pipx install "clang-format==${CLANG_FORMAT_VERSION}"
+          pipx install "clang-tidy==${CLANG_TIDY_VERSION}"
+      - uses: extractions/setup-just@v4
+      - run: just check

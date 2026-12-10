@@ -1,0 +1,44 @@
+# Thin Linux CI for the Rust part of the project (Project Playbook kit).
+# Local hooks and `just check` are the main gate; this re-runs the same check
+# on pull requests into develop and on release tags.
+name: ci-rust
+
+on:
+  pull_request:
+    branches: [develop]
+    # TODO(kit): prefix these paths with RUST_DIR if Rust lives in a
+    # subdirectory, then delete this marker.
+    paths:
+      - "**/*.rs"
+      - "**/Cargo.toml"
+      - "**/Cargo.lock"
+      - "rust-toolchain.toml"
+      - "rustfmt.toml"
+      - "clippy.toml"
+      - "deny.toml"
+      - "tools/check.d/50-rust.sh"
+      - ".github/workflows/ci-rust.yml"
+  push:
+    tags: ["v*"]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      # rustup is preinstalled on GitHub-hosted runners. This installs the
+      # toolchain pinned in rust-toolchain.toml.
+      - run: rustup toolchain install
+      - uses: extractions/setup-just@v4
+      - run: just check

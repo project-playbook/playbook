@@ -1,0 +1,47 @@
+# Thin Linux CI for the Flutter app (Project Playbook kit).
+# Local hooks and `just check` are the main gate; this re-runs the same check
+# on pull requests into develop and on release tags.
+# Linux runs format, analyze and unit/widget tests for all targets. Building
+# a desktop or mobile app needs its host OS (macOS for iOS/macOS, Windows for
+# Windows); add those jobs only when that platform is a release target.
+name: ci-flutter
+
+on:
+  pull_request:
+    branches: [develop]
+    # TODO(kit): prefix these paths with FLUTTER_DIR if the app lives in a
+    # subdirectory, then delete this marker.
+    paths:
+      - "**/*.dart"
+      - "**/pubspec.yaml"
+      - "**/pubspec.lock"
+      - "**/analysis_options.yaml"
+      - "tools/check.d/50-flutter.sh"
+      - ".github/workflows/ci-flutter.yml"
+  push:
+    tags: ["v*"]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # renovate: datasource=flutter-version depName=flutter
+  FLUTTER_VERSION: "3.50.2"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+      - uses: extractions/setup-just@v4
+      - run: just check

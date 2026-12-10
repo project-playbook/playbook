@@ -1,0 +1,15 @@
+# Ruff settings (formatter and linter). Project Playbook kit.
+# The ruff version itself is pinned in pyproject.toml dev dependencies.
+# Ruff reads target-version from requires-python in pyproject.toml.
+
+line-length = 100
+
+[lint]
+# E/W pycodestyle, F pyflakes, I isort, B bugbear, UP pyupgrade,
+# SIM simplify, RUF ruff-specific. Small, high-signal set.
+select = ["E", "W", "F", "I", "B", "UP", "SIM", "RUF"]
+# Add project-specific ignores here, with a comment saying why.
+ignore = []
+
+[format]
+docstring-code-format = true

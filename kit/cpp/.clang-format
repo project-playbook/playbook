@@ -1,0 +1,17 @@
+# clang-format settings (Project Playbook kit).
+# Formatting output can change between clang-format major versions, so CI
+# pins one version (see .github/workflows/ci-cpp.yml). Use the same major
+# version locally.
+BasedOnStyle: LLVM
+Language: Cpp
+Standard: c++20
+IndentWidth: 4
+ColumnLimit: 100
+PointerAlignment: Left
+AllowShortFunctionsOnASingleLine: Inline
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+BreakBeforeBraces: Attach
+IncludeBlocks: Regroup
+SortIncludes: CaseSensitive
+InsertNewlineAtEOF: true
