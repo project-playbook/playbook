@@ -1,6 +1,8 @@
 # Standards
 
-Which Project Playbook practices this project follows, and how. The kit
+Which Project Playbook practices this project follows, how, and why. This
+is the home for process choices; their rules are in `AGENTS.md`. To change
+a choice, edit its row and the rule together. Process choices are not ADRs. The kit
 version is recorded in `.kit.toml`; `just kit status` shows which kit files
 were adapted.
 

@@ -13,9 +13,12 @@ formats, platforms, key dependencies.
 
 ## Decision
 
-Record hard-to-reverse and cross-cutting choices as architecture decision
-records in `docs/decisions/NNNN-title.md`, using
+Record hard-to-reverse and cross-cutting product and technical choices as
+architecture decision records in `docs/decisions/NNNN-title.md`, using
 [template.md](template.md).
+
+- How we work is not an ADR. Process rules live in `AGENTS.md`; which
+  practices we follow, and why, in `docs/standards.md`.
 
 - Status is `Proposed`, `Accepted`, or `Superseded by ADR-NNNN`.
 - Agents propose; only humans accept.
