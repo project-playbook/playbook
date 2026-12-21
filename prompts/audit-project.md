@@ -56,9 +56,10 @@ Steps:
    parts.
 7. Record the outcome in docs/standards.md: a header naming the playbook
    version and a table "Practice | Mode | Version | Notes" with one row per
-   practice (REUSE, REFERENCE, INSPIRE, or DECLINED, with my reason). Create
-   an ADR with status Proposed for any durable decision; I decide whether to
-   accept it. Commit "docs: record playbook audit outcome".
+   practice (REUSE, REFERENCE, INSPIRE, or DECLINED, with my reason). Process
+   choices end there, not in ADRs. Create an ADR with status Proposed only
+   for a durable product or technical decision; I decide whether to accept
+   it. Commit "docs: record playbook audit outcome".
 8. Hand over: decisions, files changed, checks run and skipped, open items,
    the branch to review. Ask before pushing. Delete $PLAYBOOK_DIR.
 ```
