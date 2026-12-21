@@ -37,6 +37,14 @@ just ws pinned          # back to the committed pins (released combination)
 
 - Submodules check out detached. Before editing a component, switch it to
   a branch and keep any local work.
+- Rules every repository follows have one source in the workspace (for
+  example `tools/agent-rules/shared.md`). A sync command writes it into
+  each repository's `AGENTS.md` between markers, so a standalone clone
+  still has the rules. The workspace's own `AGENTS.md` uses the same
+  generated section. Never edit a generated section by hand.
+- The workspace `just check` compares each component's generated section
+  on its `develop` branch with the source and reports drift. Release pins
+  may lag, so do not compare pinned commits.
 
 ## Why
 
@@ -45,6 +53,8 @@ cross-component work becomes a juggling act. A workspace gives one place
 to check out, switch, and smoke-test a combination. Treating pins as
 release records keeps the workspace history meaningful: every pin commit
 describes something that shipped, not a moment in someone's development.
+Shared rules copied by hand into each repository drift within weeks; one
+generated, checked source keeps every component on the same rules.
 
 ## Variations
 

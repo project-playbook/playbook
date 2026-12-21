@@ -9,9 +9,14 @@ rewritten.
 - ADRs live in `docs/decisions/NNNN-title.md`, numbered in order.
 - Status is one of: `Proposed`, `Accepted`, `Superseded by ADR-NNNN`.
 - Sections: Context, Decision, Consequences, Alternatives considered.
-- Write an ADR only for decisions that are hard to reverse or cut across
-  the project: architecture, a core library, a data format, a branch or
-  release model, a security stance. Not for routine choices.
+- Write an ADR only for product and technical decisions that are hard to
+  reverse or cut across the project: architecture, a component boundary or
+  contract, a core library, a data format, a security stance, supported
+  platforms. Not for routine choices.
+- Not for how the team works. Branching, review, planning, checks, and
+  other process choices are practice adoptions: the rule goes in
+  `AGENTS.md`, the choice and its reason in `docs/standards.md`
+  ([adopting-the-playbook](adopting-the-playbook.md)).
 - Supersede, never rewrite. To change a decision, write a new ADR that
   supersedes the old one and set the old status to
   `Superseded by ADR-NNNN`. Typo and link fixes are fine.
@@ -47,6 +52,11 @@ do not understand. Superseding keeps the history honest: you can see what
 was believed and when. Letting agents propose but not accept keeps a human
 accountable for direction while still using the agent's research.
 
+Keeping process out of ADRs keeps them a readable history of the product.
+Process choices already have a home in `docs/standards.md`, and their
+rules must be in `AGENTS.md` to be followed; a third copy in an ADR only
+drifts.
+
 ## Variations
 
 - Multi-repository setups keep cross-component ADRs in the workspace and
@@ -75,7 +85,7 @@ just adr index && git diff --exit-code docs/decisions/README.md
 ```
 
 Every `Superseded by ADR-NNNN` points to an existing ADR whose `Supersedes`
-line points back. `git log -p` on an accepted ADR shows no change to its
+line points back. No accepted ADR records a process choice. `git log -p` on an accepted ADR shows no change to its
 Decision section after acceptance.
 
 ## Related

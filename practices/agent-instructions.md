@@ -32,13 +32,34 @@ What belongs in `docs/` instead:
 - Decision rationale (`docs/decisions/`).
 - Release procedures, long how-tos, background.
 
+One home for each kind of knowledge. Each fact is edited in exactly one
+place; every other place links to it, or is generated from it and checked.
+
+| Knowledge | Home |
+| --- | --- |
+| Rules for how we work | `AGENTS.md` |
+| Which practices are adopted, how, and why | `docs/standards.md` ([adopting-the-playbook](adopting-the-playbook.md)) |
+| Product and technical decisions, with reasons | ADRs ([decision-records](decision-records.md)) |
+| Long procedures | `docs/` pages and skills |
+| Rules shared by several repositories | one source in the workspace ([multi-repo-workspace](multi-repo-workspace.md)) |
+
+- Skills, `PROJECT_CONTEXT.md`, READMEs, and `docs/` link to the
+  `AGENTS.md` section for a rule. They do not restate it.
+- A skill lists the steps of a procedure. Where a step depends on a rule,
+  it names the `AGENTS.md` section.
+- Generated copies (per-client skill folders, a shared section in several
+  repositories) say they are generated, and a check compares them with
+  their source.
+
 ## Why
 
 Agents read the instruction file at the start of every session, so every
 line costs context and attention. Long files get skimmed by people and
 diluted for agents. Commands at the top give an agent a working loop in
 seconds. One source avoids drift between tool-specific files that say
-slightly different things.
+slightly different things. The same holds beyond tool files: a rule
+restated in a skill, a README, and a decision record will soon say three
+different things, and an agent may follow the stale one.
 
 Most coding agents now look for `AGENTS.md`: GitHub Copilot, Cursor, and
 Codex read it directly; Gemini CLI can be configured to use it as its
@@ -78,6 +99,13 @@ just check                      # warns on length and leftover markers
 
 Ask a fresh agent session "how do I run the checks here?" It should answer
 from `AGENTS.md` without searching.
+
+Pick a distinctive phrase from a rule (for example the integration branch
+rule) and search for it. It should be written out in one hand-edited file:
+
+```sh
+git grep -n -i 'into `next`' -- '*.md'
+```
 
 ## Related
 
