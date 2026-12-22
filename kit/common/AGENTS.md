@@ -25,8 +25,8 @@ failed. Say which checks were skipped when you report work as done.
 - One unit of work = one `feature/<name>` branch from `develop`, with
   several logical commits.
 - Push your feature branch freely. Ask before merging into or pushing
-  `next`, `develop`, or `main`.
-- Never commit or merge on `develop` or `main`; the hooks block it.
+  `next`, `develop`, or `master`.
+- Never commit or merge on `develop` or `master`; the hooks block it.
 - Finished work is Show or Ask:
   - Show: merge into `next` with `git merge --no-ff` after `just check`
     passes. A human graduates `next` into `develop` with one pull request.
@@ -34,7 +34,7 @@ failed. Say which checks were skipped when you report work as done.
 - No squash merges anywhere.
 
 <!-- TODO(kit): small or solo repo? Replace this section with: feature branch,
-pull request to main, and set INTEGRATION_BRANCH="" in tools/hooks/config.sh. -->
+pull request to master, and set INTEGRATION_BRANCH="" in tools/hooks/config.sh. -->
 
 ## Ask list
 

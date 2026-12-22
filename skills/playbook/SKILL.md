@@ -54,7 +54,7 @@ the playbook at a tag, and
 - Keep `AGENTS.md` under 150 lines. It is the single source of agent
   instructions; `CLAUDE.md` holds only the line `@AGENTS.md`.
 - Work on a feature branch (`feature/<name>`). Commit in logical steps using
-  Conventional Commits. Never commit to, merge into, or push `main`,
+  Conventional Commits. Never commit to, merge into, or push
   `master`, `develop`, or `next` without asking first.
 - Nothing changes in an existing project until the human approves it.
 - If a step fails, stop, show the error, and explain the options. Do not

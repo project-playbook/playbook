@@ -110,7 +110,7 @@ Only when the issue discussion supports the change:
 
 1. Fork or clone the playbook (`gh repo fork project-playbook/playbook
    --clone`, or a clone if the human has write access).
-2. Create a feature branch from `main`: `git switch -c feature/<name>`.
+2. Create a feature branch from `develop`: `git switch -c feature/<name>`.
 3. Make the change following the playbook's `AGENTS.md` and file formats.
 4. Add an entry under `Unreleased` in `CHANGELOG.md`. If any file under
    `kit/` changes, add a migration note: what projects must do when they
@@ -119,9 +119,9 @@ Only when the issue discussion supports the change:
 5. Run `just check` in the playbook checkout.
 6. Commit with Conventional Commits; reference the issue in the body
    (`Refs #<n>`).
-7. Run the privacy checklist again on the diff (`git diff main`).
+7. Run the privacy checklist again on the diff (`git diff develop`).
 8. Ask before pushing. Then open the pull request with
-   `gh pr create --repo project-playbook/playbook --base main` and link the
+   `gh pr create --repo project-playbook/playbook --base develop` and link the
    issue (`Closes #<n>`).
 
 Tell the human what was opened and what reviewers will look at.

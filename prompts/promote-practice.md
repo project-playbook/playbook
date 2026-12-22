@@ -55,12 +55,12 @@ Steps:
    Give me the URL and stop until the discussion agrees on a direction.
 6. Later, when I say the issue is agreed: fork or clone the playbook
    (gh repo fork project-playbook/playbook --clone), create
-   feature/<name> from main, make the change following the playbook's
+   feature/<name> from develop, make the change following the playbook's
    AGENTS.md and file formats, add an entry under "Unreleased" in
    CHANGELOG.md with a migration note if anything under kit/ changes, run
    "just check", commit with Conventional Commits referencing the issue,
    run the privacy checklist again on the diff, ask me before pushing, then
-   gh pr create --repo project-playbook/playbook --base main with
+   gh pr create --repo project-playbook/playbook --base develop with
    "Closes #<n>" in the body.
 
 The improvement:

@@ -19,7 +19,7 @@ Rules for the whole task:
   otherwise.
 - Never assume macOS; everything must also work on Linux and on Windows with
   Git Bash.
-- Work on a feature branch. Never commit to, merge into, or push main,
+- Work on a feature branch. Never commit to, merge into, or push
   master, develop, or next without asking me first.
 
 Steps:

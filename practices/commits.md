@@ -44,7 +44,7 @@ git push --force-with-lease
 ```
 
 - Force-push only your own feature branch, always with
-  `--force-with-lease`. Never rewrite `next`, `develop`, `main`, or
+  `--force-with-lease`. Never rewrite `next`, `develop`, or
   `master`.
 
 Merging:

@@ -14,7 +14,7 @@ cd "$root"
 dir=docs/work
 status_file=$dir/STATUS.md
 
-PROTECTED_BRANCHES="main master develop"
+PROTECTED_BRANCHES="master develop"
 INTEGRATION_BRANCH="next"
 if [[ -f tools/hooks/config.sh ]]; then
   # shellcheck source=/dev/null

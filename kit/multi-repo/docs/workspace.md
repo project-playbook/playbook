@@ -65,8 +65,8 @@ git commit -m "build(<component>): pin v1.4.0"
 point at a commit with a tag in that component.
 
 - `UNTAGGED_PIN_OK` in `tools/hooks/config.sh` lists components (by path)
-  whose pin may also be any commit already on their `origin/develop`,
-  `origin/main`, or `origin/master`, for components that are not released
+  whose pin may also be any commit already on their `origin/develop`
+  or `origin/master`, for components that are not released
   separately. <!-- TODO(kit): list such components, or leave it empty. -->
 - `HOOKS_ALLOW_UNTAGGED_PIN=1 git commit ...` skips the rule for one commit,
   for example when adding a component before its first release. Only a person

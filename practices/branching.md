@@ -13,12 +13,12 @@ Branches:
 | `next` | integration of finished SHOW work | author, after checks, with permission |
 | `develop` | reviewed work, next release | a human, via pull request |
 | `release/x.y.z` | release stabilization, from `develop` | a human |
-| `main` or `master` | released code, tags `vX.Y.Z` | a human, via pull request |
+| `master` | released code, tags `vX.Y.Z` | a human, via pull request |
 
 - One unit of work per feature branch. Multiple logical commits are fine.
 - Agents push feature branches freely. Agents ask before merging into or
-  pushing `next`, `develop`, or `main`/`master`.
-- Never commit directly on `develop` or `main`/`master`. Hooks block it.
+  pushing `next`, `develop`, or `master`.
+- Never commit directly on `develop` or `master`. Hooks block it.
 - Finished work is SHOW or ASK (see [show-and-ask](show-and-ask.md)):
   - SHOW: `git merge --no-ff feature/<name>` into `next` after `just check`
     passes and the work file is updated.
@@ -29,10 +29,10 @@ Branches:
 - After graduation, bring `next` level with `develop`
   (`git switch next && git merge --ff-only develop`).
 - Releases: `develop` -> `release/x.y.z` -> pull request into
-  `main`/`master`, tag `vX.Y.Z`, merge the release branch back into
+  `master`, tag `vX.Y.Z`, merge the release branch back into
   `develop` (see [releases-and-versioning](releases-and-versioning.md)).
-- Hotfix: branch `hotfix/x.y.z` from `main`/`master`, fix, pull request into
-  `main`/`master`, tag, then merge the same branch into `develop`. Hotfixes
+- Hotfix: branch `hotfix/x.y.z` from `master`, fix, pull request into
+  `master`, tag, then merge the same branch into `develop`. Hotfixes
   are always ASK.
 - All merges use `--no-ff`. No squash merges.
 
@@ -66,8 +66,8 @@ stabilize without freezing `develop`.
 ## Variations
 
 - Small or solo repositories: skip `next`. Feature branch -> pull request
-  -> `main`. Set `INTEGRATION_BRANCH=""` in `tools/hooks/config.sh`. You can
-  also skip `develop` and release branches if you tag directly on `main`.
+  -> `master`. Set `INTEGRATION_BRANCH=""` in `tools/hooks/config.sh`. You can
+  also skip `develop` and release branches if you tag directly on `master`.
 - Teams without agents can treat every change as ASK; `next` then stays
   empty or is removed.
 - Short-lived `fix/<name>` or `docs/<name>` prefixes are fine; they follow
@@ -86,7 +86,7 @@ stabilize without freezing `develop`.
 ## Check
 
 ```sh
-git branch -a --list next develop 'main' 'master'
+git branch -a --list next develop master
 git log --merges --first-parent --oneline next | head   # --no-ff merges
 grep -E 'PROTECTED_BRANCHES|INTEGRATION_BRANCH' tools/hooks/config.sh
 git switch develop && git commit --allow-empty -m 'test: x'  # hook refuses

@@ -18,7 +18,7 @@ grouped, scheduled batches, and treat any new dependency as ASK.
 - Schedule them, for example weekly, with a limit on open pull requests.
 - Patch and minor updates of dev tooling may automerge when checks pass,
   if the project allows it. Major updates always need a human.
-- Renovate pull requests target `develop` (or `main` without `develop`).
+- Renovate pull requests target `develop` (or `master` without `develop`).
 - A new third-party dependency is ASK. The proposal says:
   - What it does and why we need it.
   - Build vs buy: what writing it ourselves would cost.

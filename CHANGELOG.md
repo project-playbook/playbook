@@ -9,6 +9,19 @@ Kit changes include a **Migration** note when adopting projects must act.
 
 ## [Unreleased]
 
+### Changed
+
+- The playbook repository uses `master` for releases, `develop` as the
+  default branch and `next` for finished work; `main` is gone. The kit,
+  practices, skills and prompts name `master` as the release branch.
+
+### Migration
+
+- `tools/hooks/config.sh` and `tools/work.sh` no longer protect `main` by
+  default, and `pins.sh` no longer accepts pins on `origin/main`. A project
+  still using `main` adds it to `PROTECTED_BRANCHES` or renames it to
+  `master`.
+
 ## [0.2.0] - 2026-12-21
 
 ### Changed

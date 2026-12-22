@@ -4,11 +4,11 @@
 
 # Branches nobody commits or merges on directly. HOOKS_ALLOW_PROTECTED=1
 # lets a person override this for one command; agents must not.
-# TODO(kit): list your protected branches (small repos: "main").
-PROTECTED_BRANCHES="main master develop"
+# TODO(kit): list your protected branches (small repos: "master").
+PROTECTED_BRANCHES="master develop"
 
 # Branch where finished feature work collects for review (Show work).
-# Set to "" when the project merges features straight into its main branch.
+# Set to "" when the project merges features straight into master.
 INTEGRATION_BRANCH="next"
 
 # 1: a merge into INTEGRATION_BRANCH needs a changed docs/work/*/work.md
@@ -22,6 +22,6 @@ LARGE_FILE_LIMIT=1048576
 RUN_CHECK_ON_PUSH=1
 
 # Multi-repo workspaces only (tools/hooks/pins.sh): components whose pin may
-# be any commit already on their origin's develop, main, or master branch,
+# be any commit already on their origin's develop or master branch,
 # instead of a tagged release. Space-separated submodule paths.
 UNTAGGED_PIN_OK=""

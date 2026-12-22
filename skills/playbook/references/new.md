@@ -54,8 +54,8 @@ confirms or picks another. Do not continue until a pattern is confirmed.
 
 Ask before each of these, and show the commands first:
 
-- `git init` (if needed). Name the default branch as the human prefers
-  (`main` or `master`).
+- `git init` (if needed). Name the first branch `master`;
+  create `develop` and `next` from it once it has a commit.
 - An empty first commit on the default branch, for example
   `git commit --allow-empty -m "chore: initialize repository"`. Hooks are
   not installed yet, so this is the only commit made outside a feature
