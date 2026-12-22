@@ -1,8 +1,10 @@
 # Decision records
 
 An architecture decision record (ADR) captures a hard-to-reverse or
-cross-cutting choice, so it is not reopened by every new session. Day-to-day
-choices do not need one.
+cross-cutting product or technical choice, so it is not reopened by every
+new session. Day-to-day choices do not need one. How we work is not an ADR:
+its rules are in [AGENTS.md](../../AGENTS.md) and its reasons in
+[standards.md](../standards.md).
 
 ## Rules
 

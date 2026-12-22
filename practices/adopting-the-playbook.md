@@ -15,6 +15,11 @@ Three adoption modes, chosen per practice:
 
 A practice may also be declined; record why.
 
+`docs/standards.md` is the home for process choices and their reasons.
+To change one, edit its row and the matching `AGENTS.md` rule in one unit
+of work; the work file and commit carry the details. Do not record process
+choices as ADRs ([decision-records](decision-records.md)).
+
 `docs/standards.md` lists every practice the project considered:
 
 ```markdown

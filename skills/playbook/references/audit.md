@@ -95,7 +95,11 @@ skipped parts.
 Write or update `docs/standards.md` (see
 [standards-file.md](standards-file.md)). Every practice gets a row, including
 `intentionally different` ones (mode INSPIRE or DECLINED, with the reason the
-human gave). Create a Proposed ADR for any durable decision.
+human gave). Process choices end there, with their reasons; they are not
+ADRs. Create a Proposed ADR only for a durable product or technical
+decision. If existing ADRs record process choices, propose one ADR that
+supersedes them, and move their rules to `AGENTS.md` and their reasons to
+`docs/standards.md`.
 
 Commit: `docs: record playbook audit outcome`. Then hand over: decisions
 made, files changed, checks run and skipped, open items, and the branch to

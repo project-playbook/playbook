@@ -89,8 +89,10 @@ machines, and agents. See [docs/work/README.md](docs/work/README.md).
 
 ## Decisions
 
-Hard-to-reverse or cross-cutting choices are ADRs in `docs/decisions/`.
-See [docs/decisions/README.md](docs/decisions/README.md).
+Hard-to-reverse product and technical choices are ADRs in `docs/decisions/`.
+See [docs/decisions/README.md](docs/decisions/README.md). How we work is
+not an ADR: its rules are in this file, and its reasons in
+[docs/standards.md](docs/standards.md).
 
 - New: `just adr new "<title>"`. Replace: `just adr supersede <NNNN> "<title>"`.
 - Follow accepted ADRs. If one blocks the work, stop and propose a

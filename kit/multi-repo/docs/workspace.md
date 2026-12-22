@@ -39,6 +39,15 @@ left where it is.
 - A commit that needs another component's change says so in its body:
   `Requires: <component> <branch>`. Providers merge before consumers.
 
+## Shared rules
+
+Rules every repository follows have one source in the workspace.
+<!-- TODO(kit): name the source file and the sync command. -->
+The sync writes them into each component's `AGENTS.md` between markers, and
+the workspace's own `AGENTS.md` uses the same section. Never edit a generated
+section by hand. The workspace check compares each component's `develop`
+copy with the source; release pins may lag.
+
 ## Recording a release
 
 After a component is tagged (for example `v1.4.0`):

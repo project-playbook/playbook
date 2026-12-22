@@ -66,8 +66,9 @@ Steps:
    practices/README.md. Mode is REUSE (kit copied), REFERENCE (follow the
    practice at the pinned tag), INSPIRE (adapted; say how), or DECLINED (say
    why). Ask me about every practice you did not copy. If we made a durable
-   choice (pattern, stack, multi-repo), create an ADR with
-   just adr new "<title>", status Proposed; I decide whether to accept it.
+   technical choice (pattern, stack, multi-repo), create an ADR with
+   just adr new "<title>", status Proposed; I decide whether to accept it. Process
+   choices stay in docs/standards.md and AGENTS.md, not ADRs.
    Commit "docs: record playbook standards and initial decisions".
 10. Hand over: what was created, checks run and skipped, open questions, the
    branch and commits to review. Ask before pushing. Delete $PLAYBOOK_DIR.

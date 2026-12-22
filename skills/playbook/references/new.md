@@ -136,10 +136,11 @@ approval if it changes a decision); never disable the check to get green.
   [standards-file.md](standards-file.md). One row per practice in
   `practices/README.md`: REUSE for practices whose kit files you copied,
   and ask the human about the rest (REFERENCE, INSPIRE, or DECLINED).
-- If a durable choice was made (the architecture pattern, the stack, the
-  multi-repo layout), create an ADR with `just adr new "<title>"`. Write the
+- If a durable technical choice was made (the architecture pattern, the
+  stack, the multi-repo layout), create an ADR with `just adr new "<title>"`. Write the
   context, options, and decision from the conversation. Leave the status as
-  Proposed and ask the human to accept it.
+  Proposed and ask the human to accept it. Process choices (branching,
+  review, planning) stay in `docs/standards.md` and `AGENTS.md`, not ADRs.
 - If the project uses work files, record this setup with
   `just work new project-setup` and fill in Goal, Decisions, and Progress.
 
