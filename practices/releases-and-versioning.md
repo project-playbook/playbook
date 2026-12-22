@@ -22,14 +22,14 @@ Release flow (human-driven, always ASK):
 3. Stabilize on the release branch: final fixes, version bumps, changelog,
    docs. No new features.
 4. `just check` passes; hosted CI passes.
-5. Pull request `release/x.y.z` -> `main`/`master`, merged with `--no-ff`.
-6. Tag the merge commit on `main`/`master`: `git tag -s vX.Y.Z -m "Release
+5. Pull request `release/x.y.z` -> `master`, merged with `--no-ff`.
+6. Tag the merge commit on `master`: `git tag -s vX.Y.Z -m "Release
    vX.Y.Z"` (or `-a` if you do not sign tags). Push the tag.
 7. Merge `release/x.y.z` back into `develop` with `--no-ff`, then bring
    `next` level with `develop`.
 8. Delete the release branch.
 
-Hotfixes follow the same steps from `main`/`master` with `hotfix/x.y.z`.
+Hotfixes follow the same steps from `master` with `hotfix/x.y.z`.
 
 Changelog:
 
@@ -56,7 +56,7 @@ Changelog:
 - Tags are immutable. Never move a published tag; fix forward with a new
   patch version.
 - Agents may prepare release branches and changelog drafts. Only a human
-  merges into `main`/`master` and pushes tags.
+  merges into `master` and pushes tags.
 
 ## Why
 
@@ -68,7 +68,7 @@ lists alone do not tell them what to do.
 
 ## Variations
 
-- Small or solo repositories without `develop`: tag directly on `main`
+- Small or solo repositories without `develop`: tag directly on `master`
   after a release pull request; skip release branches.
 - Applications without consumers may use CalVer (`2026.03.1`); keep tags,
   changelog, and migration notes.
@@ -91,11 +91,11 @@ lists alone do not tell them what to do.
 
 ```sh
 git tag --list 'v*' --sort=-v:refname | head -3
-git describe --tags --abbrev=0 main       # latest tag on the release line
+git describe --tags --abbrev=0 master     # latest tag on the release line
 grep -n '^## \[' CHANGELOG.md | head -3
 ```
 
-The latest tag is on `main`/`master`, matches the top changelog entry, and
+The latest tag is on `master`, matches the top changelog entry, and
 `develop` contains the release merge.
 
 ## Related

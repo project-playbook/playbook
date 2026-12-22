@@ -46,9 +46,13 @@ just sample rust /tmp/s   # scaffold a sample project and check it
 
 ## Branches and commits
 
-- `main` holds released content; releases are tags `vX.Y.Z` on `main`.
-- Work on `feature/<name>`, open a pull request to `main`. Ask before
-  merging or pushing to `main`. No squash merges.
+- Branches follow [branching](practices/branching.md): `master` holds
+  released content, tagged `vX.Y.Z`; `develop` is the next release; finished
+  work collects in `next`.
+- Work on `feature/<name>` from `develop`. When `just check` passes, merge it
+  into `next` with `git merge --no-ff`; no need to ask. Never commit to,
+  merge into or push `develop` or `master`: the maintainer moves `next` into
+  `develop`, and `develop` into `master` for a release. No squash merges.
 - Conventional Commits: `type(scope): summary`. Scopes are usually the top
   directory: `practices`, `patterns`, `profiles`, `kit`, `skills`, `prompts`.
 - Ideas from projects arrive through the `promote-practice` skill as issues

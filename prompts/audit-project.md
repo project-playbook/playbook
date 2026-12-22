@@ -23,7 +23,7 @@ Rules for the whole task:
   Git Bash.
 - Keep AGENTS.md under 150 lines; CLAUDE.md contains only "@AGENTS.md".
 - Work on a feature branch with Conventional Commits. Never commit to, merge
-  into, or push main, master, develop, or next without asking me first.
+  into, or push master, develop, or next without asking me first.
 
 Steps:
 1. Understand the project. Read AGENTS.md, CLAUDE.md, README.md,

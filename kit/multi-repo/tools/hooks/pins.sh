@@ -7,7 +7,7 @@
 # any branch and their gitlink changes stay uncommitted.
 #
 # UNTAGGED_PIN_OK (tools/hooks/config.sh or the environment) lists components
-# whose pin may also be any commit already on their origin's develop, main, or
+# whose pin may also be any commit already on their origin's develop or
 # master branch. HOOKS_ALLOW_UNTAGGED_PIN=1 lets a person skip the rule for
 # one commit, for example when adding a component. Agents must not set it.
 set -euo pipefail
@@ -43,7 +43,7 @@ pin_ok() {
   [[ -e $path/.git ]] || return 1
   [[ -n $(git -C "$path" tag --points-at "$sha" 2>/dev/null) ]] && return 0
   if history_ok "$path"; then
-    for b in develop main master; do
+    for b in develop master; do
       git -C "$path" merge-base --is-ancestor "$sha" "origin/$b" 2>/dev/null && return 0
     done
   fi

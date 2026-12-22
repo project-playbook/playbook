@@ -67,7 +67,7 @@ changes.
 - Scheduled workflows: in public repositories GitHub disables scheduled
   workflows after 60 days without repository activity. Re-enable them, or
   do not rely on a schedule alone for important checks.
-- Projects without `develop` run CI on pull requests into `main`.
+- Projects without `develop` run CI on pull requests into `master`.
 
 ## Adopt
 

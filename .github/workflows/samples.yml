@@ -85,7 +85,7 @@ jobs:
       - run: |
           git config --global user.name "sample"
           git config --global user.email "sample@example.invalid"
-          git config --global init.defaultBranch main
+          git config --global init.defaultBranch master
 
       - name: Generate and check the sample
         shell: bash

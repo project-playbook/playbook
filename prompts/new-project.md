@@ -21,7 +21,7 @@ Rules for the whole task:
   Git Bash.
 - Keep AGENTS.md under 150 lines; CLAUDE.md contains only "@AGENTS.md".
 - Work on a feature branch with Conventional Commits. Never commit to, merge
-  into, or push main, master, develop, or next without asking me first.
+  into, or push master, develop, or next without asking me first.
 - If a step fails, stop, show the error, and explain the options.
 
 Steps:
@@ -40,7 +40,7 @@ Steps:
 3. Patterns. Read patterns/README.md and, for several stacks or components,
    patterns/composition/. Propose one or two patterns, each with why it fits
    my answers, its cost, and the closest alternative. Wait for my choice.
-4. Repository. With my approval: git init (I choose main or master), an
+4. Repository. With my approval: git init (the first branch is master), an
    empty first commit "chore: initialize repository", a develop branch if we
    use Git Flow (small solo repos may skip develop and next), then
    git switch -c feature/project-setup.

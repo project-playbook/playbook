@@ -1,5 +1,5 @@
 # The playbook dogfoods the kit's hook script; settings are in
-# tools/hooks/config.sh (feature branches, pull requests to main).
+# tools/hooks/config.sh (feature branches merge into next).
 pre-commit:
   commands:
     guard:
