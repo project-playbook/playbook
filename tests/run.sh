@@ -361,17 +361,17 @@ git switch -q feature/demo
 
 section "adr.sh"
 expect_ok "new" bash tools/adr.sh new "Use SQLite for storage"
-a=docs/decisions/0002-use-sqlite-for-storage.md
+a=docs/decisions/0001-use-sqlite-for-storage.md
 check "numbered file" test -f "$a"
-check "title" has_line "# ADR-0002: Use SQLite for storage" "$a"
+check "title" has_line "# ADR-0001: Use SQLite for storage" "$a"
 check "status Proposed" has_line "- Status: Proposed" "$a"
-check "index row" has_text "| [0002](0002-use-sqlite-for-storage.md) | Use SQLite for storage | Proposed |" docs/decisions/README.md
+check "index row" has_text "| [0001](0001-use-sqlite-for-storage.md) | Use SQLite for storage | Proposed |" docs/decisions/README.md
 expect_ok "index --check after new" bash tools/adr.sh index --check
-expect_ok "supersede" bash tools/adr.sh supersede 2 "Use a server database"
-b=docs/decisions/0003-use-a-server-database.md
-check "superseding ADR records it" has_line "- Supersedes: ADR-0002" "$b"
-check "old ADR is marked" has_line "- Status: Superseded by ADR-0003" "$a"
-check "index shows the supersession" has_text "| Superseded by ADR-0003 |" docs/decisions/README.md
+expect_ok "supersede" bash tools/adr.sh supersede 1 "Use a server database"
+b=docs/decisions/0002-use-a-server-database.md
+check "superseding ADR records it" has_line "- Supersedes: ADR-0001" "$b"
+check "old ADR is marked" has_line "- Status: Superseded by ADR-0002" "$a"
+check "index shows the supersession" has_text "| Superseded by ADR-0002 |" docs/decisions/README.md
 expect_fail "supersede a missing ADR" bash tools/adr.sh supersede 42 "Nothing"
 expect_fail "new without a title" bash tools/adr.sh new
 sed 's/Use a server database/Edited by hand/' docs/decisions/README.md >"$tmp/readme" && cp "$tmp/readme" docs/decisions/README.md

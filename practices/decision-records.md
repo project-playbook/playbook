@@ -17,6 +17,11 @@ rewritten.
   other process choices are practice adoptions: the rule goes in
   `AGENTS.md`, the choice and its reason in `docs/standards.md`
   ([adopting-the-playbook](adopting-the-playbook.md)).
+- If process-only ADRs already exist, discuss their treatment with the
+  maintainer. With approval, move their rules and reasons to those homes and
+  remove the misplaced records; Git retains their history. Do not create a
+  new process ADR merely to supersede them. Keep genuine product or technical
+  decisions and follow their project's accepted-ADR policy.
 - Supersede, never rewrite. To change a decision, write a new ADR that
   supersedes the old one and set the old status to
   `Superseded by ADR-NNNN`. Typo and link fixes are fine.

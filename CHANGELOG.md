@@ -14,6 +14,9 @@ Kit changes include a **Migration** note when adopting projects must act.
 - The playbook repository uses `master` for releases, `develop` as the
   default branch and `next` for finished work; `main` is gone. The kit,
   practices, skills and prompts name `master` as the release branch.
+- The kit no longer creates a process ADR about recording ADRs. Audit guidance
+  asks the maintainer how to handle misplaced process ADRs rather than
+  prescribing another process ADR to supersede them.
 
 ### Migration
 
@@ -21,6 +24,9 @@ Kit changes include a **Migration** note when adopting projects must act.
   default, and `pins.sh` no longer accepts pins on `origin/main`. A project
   still using `main` adds it to `PROTECTED_BRANCHES` or renames it to
   `master`.
+- Projects adopting the updated kit should review any existing process-only
+  ADR with their maintainer; retain its rules and reasons in the appropriate
+  documents before removal. This does not change genuine technical decisions.
 
 ## [0.2.0] - 2026-12-21
 

@@ -97,9 +97,11 @@ Write or update `docs/standards.md` (see
 `intentionally different` ones (mode INSPIRE or DECLINED, with the reason the
 human gave). Process choices end there, with their reasons; they are not
 ADRs. Create a Proposed ADR only for a durable product or technical
-decision. If existing ADRs record process choices, propose one ADR that
-supersedes them, and move their rules to `AGENTS.md` and their reasons to
-`docs/standards.md`.
+decision. If existing ADRs record process choices, discuss their treatment
+with the maintainer. With approval, move rules to `AGENTS.md` and reasons to
+`docs/standards.md`, and remove process-only records; do not create another
+process ADR to supersede them. Preserve genuine product or technical
+decisions and follow the project's accepted-ADR policy.
 
 Commit: `docs: record playbook audit outcome`. Then hand over: decisions
 made, files changed, checks run and skipped, open items, and the branch to
